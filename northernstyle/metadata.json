@@ -1,0 +1,6 @@
+{
+  "name": "NORTHERNSTYLE",
+  "description": "NORTHERNSTYLE — Style Beyond Limits. Premium Pakistani multi-category e-commerce platform for fashion, winter wear, footwear, accessories, and gourmet dry fruits.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

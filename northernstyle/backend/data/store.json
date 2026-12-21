@@ -1,0 +1,1324 @@
+{
+  "adminClaimed": false,
+  "users": [],
+  "siteContent": {
+    "brandTagline": "Style Beyond Limits.",
+    "announcementItems": [
+      "Free Delivery All Over Pakistan",
+      "Easy Returns",
+      "Secure Payments",
+      "4.8/5 (25K+ Reviews)"
+    ],
+    "freeShippingThreshold": 4999,
+    "standardShippingFee": 299,
+    "supportPhone": "+92 300 0845201",
+    "supportEmail": "care@northernstyle.pk",
+    "warehouseCity": "Lahore & Islamabad Dispatch Hubs",
+    "aboutStory": "Founded for modern Pakistani wardrobes, NORTHERNSTYLE brings tailored outerwear, festive attire, everyday essentials, luxury accessories, and hand-sorted northern dry fruits together under one elevated storefront.",
+    "aboutMission": "Every product is inspected before dispatch with transparent PKR pricing, nationwide Cash on Delivery, and a hassle-free 7-day exchange promise."
+  },
+  "banners": [
+    {
+      "id": "ban-1",
+      "kicker": "NEW SEASON • NEW STYLE",
+      "title": "Fashion",
+      "highlight": "Redefined",
+      "subtitle": "Discover the latest trends in clothing, shoes, accessories and more.",
+      "ctaText": "Shop Now",
+      "ctaLink": "/shop",
+      "badgeText": "Be Stylish\nBe You",
+      "image": "/src/assets/images/hero_main_banner_1797854987174.jpg",
+      "active": true,
+      "order": 1
+    },
+    {
+      "id": "ban-2",
+      "kicker": "WINTER OUTERWEAR EDIT",
+      "title": "Built for",
+      "highlight": "Cold Nights",
+      "subtitle": "Insulated puffer jackets, wool varsity bombers, and brushed cotton fleece built for northern winters.",
+      "ctaText": "Explore Jackets",
+      "ctaLink": "/category/jackets-hoodies",
+      "badgeText": "Up to 35% Off",
+      "image": "/src/assets/images/product_varsity_jacket_1797854988947.jpg",
+      "active": true,
+      "order": 2
+    },
+    {
+      "id": "ban-3",
+      "kicker": "FESTIVE & ELEGANT",
+      "title": "Signature",
+      "highlight": "Womenswear",
+      "subtitle": "Antique-gold embroidered kurtas, winter shawls, and refined silhouettes crafted for lasting grace.",
+      "ctaText": "Shop Women",
+      "ctaLink": "/category/womens-fashion",
+      "badgeText": "New Drop",
+      "image": "/src/assets/images/product_womens_kurta_1797854989208.jpg",
+      "active": true,
+      "order": 3
+    }
+  ],
+  "categories": [
+    {
+      "id": "cat-mens",
+      "name": "Men's Clothing",
+      "slug": "mens-clothing",
+      "description": "Tailored outerwear, smart layers, and contemporary everyday menswear.",
+      "icon": "Shirt",
+      "image": "/src/assets/images/product_black_puffer_1797854986200.jpg",
+      "accentColor": "#304259",
+      "featured": true,
+      "displayOrder": 1
+    },
+    {
+      "id": "cat-womens",
+      "name": "Women's Fashion",
+      "slug": "womens-fashion",
+      "description": "Embroidered festive kurtas, wool coats, and graceful silhouettes.",
+      "icon": "Sparkles",
+      "image": "/src/assets/images/product_womens_kurta_1797854989208.jpg",
+      "accentColor": "#6C4352",
+      "featured": true,
+      "displayOrder": 2
+    },
+    {
+      "id": "cat-jackets",
+      "name": "Jackets & Hoodies",
+      "slug": "jackets-hoodies",
+      "description": "Insulated puffers, wool varsity jackets, and heavy fleece hoodies.",
+      "icon": "Layers",
+      "image": "/src/assets/images/product_varsity_jacket_1797854988947.jpg",
+      "accentColor": "#223F33",
+      "featured": true,
+      "displayOrder": 3
+    },
+    {
+      "id": "cat-shirts",
+      "name": "Shirts & T-Shirts",
+      "slug": "shirts-tshirts",
+      "description": "Crisp Oxford button-downs, heavyweight cotton tees, and polos.",
+      "icon": "Tag",
+      "accentColor": "#3A414A",
+      "featured": false,
+      "displayOrder": 4
+    },
+    {
+      "id": "cat-jeans",
+      "name": "Jeans & Trousers",
+      "slug": "jeans-trousers",
+      "description": "Structured selvedge denim, tailored chinos, and relaxed cargos.",
+      "icon": "Scissors",
+      "accentColor": "#283648",
+      "featured": false,
+      "displayOrder": 5
+    },
+    {
+      "id": "cat-shoes",
+      "name": "Shoes & Sneakers",
+      "slug": "shoes-sneakers",
+      "description": "Minimalist leather sneakers, Chelsea boots, and athletic runners.",
+      "icon": "Footprints",
+      "image": "/src/assets/images/product_sneakers_1797854989572.jpg",
+      "accentColor": "#222429",
+      "featured": true,
+      "displayOrder": 6
+    },
+    {
+      "id": "cat-bags",
+      "name": "Bags & Backpacks",
+      "slug": "bags-backpacks",
+      "description": "Weather-sealed commuter backpacks, duffels, and leather totes.",
+      "icon": "Briefcase",
+      "accentColor": "#2B2B30",
+      "featured": false,
+      "displayOrder": 7
+    },
+    {
+      "id": "cat-watches",
+      "name": "Watches",
+      "slug": "watches",
+      "description": "Precision chronographs, brushed steel dress watches, and leather straps.",
+      "icon": "Watch",
+      "accentColor": "#3D3422",
+      "featured": false,
+      "displayOrder": 8
+    },
+    {
+      "id": "cat-sunglasses",
+      "name": "Sunglasses",
+      "slug": "sunglasses",
+      "description": "UV400 polarized frames in matte acetate and brushed gold.",
+      "icon": "Glasses",
+      "accentColor": "#2E2B29",
+      "featured": false,
+      "displayOrder": 9
+    },
+    {
+      "id": "cat-perfumes",
+      "name": "Perfumes & Beauty",
+      "slug": "perfumes-beauty",
+      "description": "Long-lasting oud, amber, and fresh Eau de Parfum extracts.",
+      "icon": "Droplets",
+      "accentColor": "#1E2A3A",
+      "featured": false,
+      "displayOrder": 10
+    },
+    {
+      "id": "cat-kids",
+      "name": "Kids Collection",
+      "slug": "kids-collection",
+      "description": "Soft organic fleece sets, playful hoodies, and durable playwear.",
+      "icon": "Smile",
+      "accentColor": "#5B4938",
+      "featured": false,
+      "displayOrder": 11
+    },
+    {
+      "id": "cat-dryfruits",
+      "name": "Dry Fruits & Nuts",
+      "slug": "dry-fruits-nuts",
+      "description": "Hand-picked Gilgit almonds, Quetta pistachios, walnuts, and cashews.",
+      "icon": "Nut",
+      "image": "/src/assets/images/product_dry_fruits_1797854990705.jpg",
+      "accentColor": "#7A4E22",
+      "featured": true,
+      "displayOrder": 12
+    },
+    {
+      "id": "cat-home",
+      "name": "Home & Lifestyle",
+      "slug": "home-lifestyle",
+      "description": "Minimalist ceramic diffusers, wool throws, and curated desk essentials.",
+      "icon": "Home",
+      "accentColor": "#3E4246",
+      "featured": false,
+      "displayOrder": 13
+    }
+  ],
+  "products": [
+    {
+      "id": "prod-1",
+      "name": "K2 Matte Black Quilted Puffer Jacket",
+      "slug": "k2-matte-black-quilted-puffer-jacket",
+      "sku": "NS-JKT-001",
+      "brand": "NorthernStyle Studio",
+      "categoryId": "cat-jackets",
+      "categorySlug": "jackets-hoodies",
+      "categoryName": "Jackets & Hoodies",
+      "description": "Engineered for brisk Pakistani winters with water-repellent matte nylon, thermal down-alternative fill, and antique brushed brass zipper hardware.",
+      "highlights": [
+        "Thermal baffled insulation rated for 0°C to 15°C",
+        "Water-resistant matte shell with windproof collar",
+        "Two zippered fleece-lined hand pockets + inner stash pocket",
+        "Antique brass front zipper with storm flap"
+      ],
+      "originalPrice": 12999,
+      "price": 8999,
+      "discountPercent": 31,
+      "stock": 42,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "colors": [
+        "Obsidian Black",
+        "Slate Navy",
+        "Olive"
+      ],
+      "image": "/src/assets/images/product_black_puffer_1797854986200.jpg",
+      "gallery": [
+        "/src/assets/images/product_black_puffer_1797854986200.jpg",
+        "/src/assets/images/hero_main_banner_1797854987174.jpg"
+      ],
+      "visualKind": "photo",
+      "visualAccent": "#304259",
+      "rating": 4.9,
+      "reviewCount": 148,
+      "sections": [
+        "best_sellers",
+        "winter",
+        "trending"
+      ],
+      "isFeatured": true,
+      "createdAt": "2026-12-21T12:16:40.044Z",
+      "updatedAt": "2026-12-21T12:16:40.044Z"
+    },
+    {
+      "id": "prod-2",
+      "name": "Zari Heritage Burgundy Embroidered Kurta",
+      "slug": "zari-heritage-burgundy-embroidered-kurta",
+      "sku": "NS-WMN-002",
+      "brand": "Noor by NorthernStyle",
+      "categoryId": "cat-womens",
+      "categorySlug": "womens-fashion",
+      "categoryName": "Women's Fashion",
+      "description": "Two-piece festive ensemble crafted from breathable raw silk blend with intricate antique-gold zari embroidery across the neckline, sleeves, and hem.",
+      "highlights": [
+        "Includes embroidered straight kurta & tailored trouser",
+        "Hand-finished antique gold thread motifs",
+        "Soft inner lining for comfortable all-day wear",
+        "Ideal for Eid, weddings, and winter dinners"
+      ],
+      "originalPrice": 11500,
+      "price": 8499,
+      "discountPercent": 26,
+      "stock": 28,
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "Deep Burgundy",
+        "Emerald",
+        "Champagne"
+      ],
+      "image": "/src/assets/images/product_womens_kurta_1797854989208.jpg",
+      "gallery": [
+        "/src/assets/images/product_womens_kurta_1797854989208.jpg"
+      ],
+      "visualKind": "photo",
+      "visualAccent": "#6C4352",
+      "rating": 4.8,
+      "reviewCount": 112,
+      "sections": [
+        "best_sellers",
+        "new_arrivals",
+        "recommended"
+      ],
+      "isFeatured": true,
+      "createdAt": "2026-12-21T12:16:40.044Z",
+      "updatedAt": "2026-12-21T12:16:40.044Z"
+    },
+    {
+      "id": "prod-3",
+      "name": "Apex Court White & Obsidian Leather Sneakers",
+      "slug": "apex-court-white-obsidian-sneakers",
+      "sku": "NS-SHO-003",
+      "brand": "NorthernWalk",
+      "categoryId": "cat-shoes",
+      "categorySlug": "shoes-sneakers",
+      "categoryName": "Shoes & Sneakers",
+      "description": "Low-profile minimalist court sneakers crafted from full-grain white and charcoal leather with high-density cushioned insoles built for daily city wear.",
+      "highlights": [
+        "Genuine leather upper with reinforced toe stitching",
+        "Memory-foam footbed for all-day arch comfort",
+        "Non-slip dual-compound rubber outsole",
+        "Includes spare wax-coated obsidian laces"
+      ],
+      "originalPrice": 9500,
+      "price": 6999,
+      "discountPercent": 26,
+      "stock": 64,
+      "sizes": [
+        "40",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45"
+      ],
+      "colors": [
+        "White / Obsidian",
+        "Triple Black"
+      ],
+      "image": "/src/assets/images/product_sneakers_1797854989572.jpg",
+      "gallery": [
+        "/src/assets/images/product_sneakers_1797854989572.jpg"
+      ],
+      "visualKind": "photo",
+      "visualAccent": "#222429",
+      "rating": 4.9,
+      "reviewCount": 204,
+      "sections": [
+        "best_sellers",
+        "trending",
+        "special_offers"
+      ],
+      "isFeatured": true,
+      "createdAt": "2026-12-21T12:16:40.044Z",
+      "updatedAt": "2026-12-21T12:16:40.044Z"
+    },
+    {
+      "id": "prod-4",
+      "name": "Alpine Forest Wool Varsity Bomber Jacket",
+      "slug": "alpine-forest-wool-varsity-bomber-jacket",
+      "sku": "NS-JKT-004",
+      "brand": "NorthernStyle Studio",
+      "categoryId": "cat-jackets",
+      "categorySlug": "jackets-hoodies",
+      "categoryName": "Jackets & Hoodies",
+      "description": "Classic heritage varsity silhouette cut from brushed emerald wool blend with supple cream leather sleeves, rib-knit cuffs, and matte snap closures.",
+      "highlights": [
+        "Heavyweight wool blend torso with satin quilted lining",
+        "Contrasting cream faux-grain leather sleeves",
+        "Ribbed striped collar, cuffs, and waistband",
+        "Clean zero-logo minimalist streetwear design"
+      ],
+      "originalPrice": 14500,
+      "price": 10999,
+      "discountPercent": 24,
+      "stock": 19,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "Forest Green / Cream",
+        "Obsidian / Gold"
+      ],
+      "image": "/src/assets/images/product_varsity_jacket_1797854988947.jpg",
+      "gallery": [
+        "/src/assets/images/product_varsity_jacket_1797854988947.jpg"
+      ],
+      "visualKind": "photo",
+      "visualAccent": "#223F33",
+      "rating": 4.9,
+      "reviewCount": 87,
+      "sections": [
+        "best_sellers",
+        "winter",
+        "new_arrivals"
+      ],
+      "isFeatured": true,
+      "createdAt": "2026-12-21T12:16:40.044Z",
+      "updatedAt": "2026-12-21T12:16:40.044Z"
+    },
+    {
+      "id": "prod-5",
+      "name": "Hunza Royal Assorted Dry Fruits Gift Box (1kg)",
+      "slug": "hunza-royal-assorted-dry-fruits-1kg",
+      "sku": "NS-DRY-005",
+      "brand": "Northern Harvest",
+      "categoryId": "cat-dryfruits",
+      "categorySlug": "dry-fruits-nuts",
+      "categoryName": "Dry Fruits & Nuts",
+      "description": "Fresh seasonal harvest of hand-sorted Gilgit almonds, lightly roasted green pistachios, jumbo cashews, and Kashmiri walnut kernels sealed for crunch.",
+      "highlights": [
+        "100% natural, zero added oil or preservatives",
+        "Nitrogen-flushed airtight pouch for peak freshness",
+        "Equal 250g mix of almonds, pistachios, cashews & walnuts",
+        "Ideal for gifting, winter snacking, and fitness prep"
+      ],
+      "originalPrice": 4800,
+      "price": 3999,
+      "discountPercent": 17,
+      "stock": 95,
+      "sizes": [
+        "500g",
+        "1kg",
+        "2kg"
+      ],
+      "colors": [
+        "Assorted Classic",
+        "Lightly Salted"
+      ],
+      "image": "/src/assets/images/product_dry_fruits_1797854990705.jpg",
+      "gallery": [
+        "/src/assets/images/product_dry_fruits_1797854990705.jpg"
+      ],
+      "visualKind": "photo",
+      "visualAccent": "#7A4E22",
+      "rating": 4.9,
+      "reviewCount": 318,
+      "sections": [
+        "best_sellers",
+        "recommended",
+        "special_offers"
+      ],
+      "isFeatured": true,
+      "createdAt": "2026-12-21T12:16:40.044Z",
+      "updatedAt": "2026-12-21T12:16:40.044Z"
+    },
+    {
+      "id": "prod-6",
+      "name": "Chronos Brushed Gold & Obsidian Chronograph",
+      "slug": "chronos-brushed-gold-obsidian-chronograph",
+      "sku": "NS-WTC-006",
+      "brand": "Krono Atelier",
+      "categoryId": "cat-watches",
+      "categorySlug": "watches",
+      "categoryName": "Watches",
+      "description": "Precision Japanese quartz chronograph housed in a 41mm satin-finished obsidian stainless steel case with champagne gold indices and sapphire-coated crystal.",
+      "highlights": [
+        "41mm matte steel case with scratch-resistant glass",
+        "5 ATM splash and rain water resistance",
+        "Three working sub-dials with luminous gold hands",
+        "Includes signature gift box and 1-year movement warranty"
+      ],
+      "originalPrice": 13500,
+      "price": 9499,
+      "discountPercent": 30,
+      "stock": 31,
+      "sizes": [
+        "41mm Standard"
+      ],
+      "colors": [
+        "Obsidian / Gold",
+        "Brushed Silver / Black"
+      ],
+      "image": "",
+      "gallery": [],
+      "visualKind": "watch",
+      "visualAccent": "#D4AF37",
+      "visualLabel": "Chronos 41mm",
+      "rating": 4.8,
+      "reviewCount": 94,
+      "sections": [
+        "best_sellers",
+        "trending",
+        "new_arrivals"
+      ],
+      "isFeatured": true,
+      "createdAt": "2026-12-21T12:16:40.044Z",
+      "updatedAt": "2026-12-21T12:16:40.044Z"
+    },
+    {
+      "id": "prod-7",
+      "name": "Solstice Polarized Browline Sunglasses",
+      "slug": "solstice-polarized-browline-sunglasses",
+      "sku": "NS-SUN-007",
+      "brand": "Vero Optics",
+      "categoryId": "cat-sunglasses",
+      "categorySlug": "sunglasses",
+      "categoryName": "Sunglasses",
+      "description": "Sculpted acetate and champagne-gold metal browline frames fitted with UV400 polarized smoke lenses that eliminate harsh highway and outdoor glare.",
+      "highlights": [
+        "Full UV400 polarized anti-glare optical lenses",
+        "Hypoallergenic acetate upper rim with steel bridge",
+        "Spring-hinged temples for comfortable fit",
+        "Hard leatherette case & microfiber cloth included"
+      ],
+      "originalPrice": 4400,
+      "price": 3299,
+      "discountPercent": 25,
+      "stock": 56,
+      "sizes": [
+        "Standard Fit"
+      ],
+      "colors": [
+        "Tortoise / Gold",
+        "Matte Black / Gold"
+      ],
+      "image": "",
+      "gallery": [],
+      "visualKind": "sunglasses",
+      "visualAccent": "#C79B2D",
+      "visualLabel": "UV400 Polarized",
+      "rating": 4.7,
+      "reviewCount": 73,
+      "sections": [
+        "best_sellers",
+        "recommended",
+        "special_offers"
+      ],
+      "isFeatured": true,
+      "createdAt": "2026-12-21T12:16:40.044Z",
+      "updatedAt": "2026-12-21T12:16:40.044Z"
+    },
+    {
+      "id": "prod-8",
+      "name": "Oud Noir Intense Eau de Parfum (100ml)",
+      "slug": "oud-noir-intense-eau-de-parfum-100ml",
+      "sku": "NS-PRF-008",
+      "brand": "Maison Northern",
+      "categoryId": "cat-perfumes",
+      "categorySlug": "perfumes-beauty",
+      "categoryName": "Perfumes & Beauty",
+      "description": "Captivating evening fragrance blending bergamot and black pepper over smoky saffron oud, leather accord, and warm golden amber with 12-hour longevity.",
+      "highlights": [
+        "30% Extrait de Parfum oil concentration",
+        "Top: Bergamot, Pink Pepper · Heart: Oud, Saffron",
+        "Base: Amberwood, Sandalwood, Smoked Vanilla",
+        "Weighted smoked-glass flacon with magnetic cap"
+      ],
+      "originalPrice": 7500,
+      "price": 4499,
+      "discountPercent": 40,
+      "stock": 72,
+      "sizes": [
+        "50ml",
+        "100ml"
+      ],
+      "colors": [
+        "Oud Noir"
+      ],
+      "image": "",
+      "gallery": [],
+      "visualKind": "perfume",
+      "visualAccent": "#1E2A3A",
+      "visualLabel": "Oud Noir",
+      "rating": 4.9,
+      "reviewCount": 245,
+      "sections": [
+        "best_sellers",
+        "special_offers",
+        "recommended"
+      ],
+      "isFeatured": true,
+      "createdAt": "2026-12-21T12:16:40.044Z",
+      "updatedAt": "2026-12-21T12:16:40.044Z"
+    },
+    {
+      "id": "prod-9",
+      "name": "Nomad Weatherproof Commuter Backpack (28L)",
+      "slug": "nomad-weatherproof-commuter-backpack-28l",
+      "sku": "NS-BAG-009",
+      "brand": "Northern Gear",
+      "categoryId": "cat-bags",
+      "categorySlug": "bags-backpacks",
+      "categoryName": "Bags & Backpacks",
+      "description": "Structured everyday carry pack built from ballistic water-resistant canvas with a suspended 16-inch laptop sleeve, brass zippers, and breathable back panel.",
+      "highlights": [
+        "Fits laptops up to 16 inches with plush shock padding",
+        "Anti-theft hidden passport pocket & luggage pass-through",
+        "Water-resistant coated exterior fabric",
+        "Ergonomic contoured shoulder harness"
+      ],
+      "originalPrice": 8200,
+      "price": 5399,
+      "discountPercent": 34,
+      "stock": 38,
+      "sizes": [
+        "28L"
+      ],
+      "colors": [
+        "Matte Black",
+        "Charcoal"
+      ],
+      "image": "",
+      "gallery": [],
+      "visualKind": "backpack",
+      "visualAccent": "#1C1D21",
+      "visualLabel": "28L Weatherproof",
+      "rating": 4.8,
+      "reviewCount": 129,
+      "sections": [
+        "best_sellers",
+        "trending",
+        "special_offers"
+      ],
+      "isFeatured": false,
+      "createdAt": "2026-12-21T12:16:40.044Z",
+      "updatedAt": "2026-12-21T12:16:40.044Z"
+    },
+    {
+      "id": "prod-10",
+      "name": "Sandstone Heavyweight Fleece Pullover Hoodie",
+      "slug": "sandstone-heavyweight-fleece-pullover-hoodie",
+      "sku": "NS-JKT-010",
+      "brand": "NorthernStyle Studio",
+      "categoryId": "cat-jackets",
+      "categorySlug": "jackets-hoodies",
+      "categoryName": "Jackets & Hoodies",
+      "description": "Ultra-plush 420 GSM cotton-fleece hoodie tailored with dropped shoulders, double-layered structured hood, and reinforced kangaroo pocket.",
+      "highlights": [
+        "420 GSM combed Pakistani cotton fleece",
+        "Pre-shrunk fabric maintains fit wash after wash",
+        "Zero-pill brushed interior lining",
+        "Tonal reinforced drawstring eyelets"
+      ],
+      "originalPrice": 5200,
+      "price": 3899,
+      "discountPercent": 25,
+      "stock": 80,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "Sandstone",
+        "Obsidian Black",
+        "Stone Grey"
+      ],
+      "image": "",
+      "gallery": [],
+      "visualKind": "hoodie",
+      "visualAccent": "#C9B79C",
+      "visualLabel": "420 GSM Fleece",
+      "rating": 4.8,
+      "reviewCount": 164,
+      "sections": [
+        "new_arrivals",
+        "winter",
+        "trending"
+      ],
+      "isFeatured": false,
+      "createdAt": "2026-12-21T12:16:40.044Z",
+      "updatedAt": "2026-12-21T12:16:40.044Z"
+    },
+    {
+      "id": "prod-11",
+      "name": "Executive Tailored Men’s Puffer Overcoat",
+      "slug": "executive-tailored-mens-puffer-overcoat",
+      "sku": "NS-MEN-011",
+      "brand": "NorthernStyle Studio",
+      "categoryId": "cat-mens",
+      "categorySlug": "mens-clothing",
+      "categoryName": "Men's Clothing",
+      "description": "Versatile mid-weight quilted shell designed for layering over knitwear or dress shirts from Islamabad evenings to northern mountain getaways.",
+      "highlights": [
+        "Clean tailored silhouette with matte finish",
+        "Wind-blocking high stand collar",
+        "Lightweight packable warmth"
+      ],
+      "originalPrice": 11800,
+      "price": 8499,
+      "discountPercent": 28,
+      "stock": 34,
+      "sizes": [
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "colors": [
+        "Obsidian Black",
+        "Deep Navy"
+      ],
+      "image": "/src/assets/images/product_black_puffer_1797854986200.jpg",
+      "gallery": [
+        "/src/assets/images/product_black_puffer_1797854986200.jpg"
+      ],
+      "visualKind": "photo",
+      "visualAccent": "#253447",
+      "rating": 4.8,
+      "reviewCount": 62,
+      "sections": [
+        "winter",
+        "recommended"
+      ],
+      "isFeatured": false,
+      "createdAt": "2026-12-21T12:16:40.044Z",
+      "updatedAt": "2026-12-21T12:16:40.044Z"
+    },
+    {
+      "id": "prod-12",
+      "name": "Camel Merino Blend Editorial Trench Coat",
+      "slug": "camel-merino-blend-editorial-trench-coat",
+      "sku": "NS-WMN-012",
+      "brand": "Noor by NorthernStyle",
+      "categoryId": "cat-womens",
+      "categorySlug": "womens-fashion",
+      "categoryName": "Women's Fashion",
+      "description": "Structured single-breasted wool-blend overcoat in warm camel featuring wide notched lapels, concealed buttons, and fluid tailored drape.",
+      "highlights": [
+        "Soft merino wool blend with satin twill lining",
+        "Deep welt pockets & tailored back vent",
+        "Pairs effortlessly over western & eastern winter wear"
+      ],
+      "originalPrice": 16900,
+      "price": 12499,
+      "discountPercent": 26,
+      "stock": 22,
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        "Camel",
+        "Charcoal"
+      ],
+      "image": "/src/assets/images/hero_main_banner_1797854987174.jpg",
+      "gallery": [
+        "/src/assets/images/hero_main_banner_1797854987174.jpg"
+      ],
+      "visualKind": "photo",
+      "visualAccent": "#9E7854",
+      "rating": 4.9,
+      "reviewCount": 54,
+      "sections": [
+        "winter",
+        "new_arrivals",
+        "trending"
+      ],
+      "isFeatured": false,
+      "createdAt": "2026-12-21T12:16:40.044Z",
+      "updatedAt": "2026-12-21T12:16:40.044Z"
+    },
+    {
+      "id": "prod-13",
+      "name": "Classic Supima Cotton Crewneck Shirt Pack",
+      "slug": "classic-supima-cotton-crewneck-shirt-pack",
+      "sku": "NS-SHR-013",
+      "brand": "Northern Basics",
+      "categoryId": "cat-shirts",
+      "categorySlug": "shirts-tshirts",
+      "categoryName": "Shirts & T-Shirts",
+      "description": "Breathable 220 GSM long-staple cotton tees in essential obsidian, chalk white, and slate grey engineered for clean drape and collar retention.",
+      "highlights": [
+        "Pack of 3 tailored everyday crewneck tees",
+        "Bio-washed ultra-soft surface finish",
+        "Zero-twist ribbed collar resists sagging"
+      ],
+      "originalPrice": 4500,
+      "price": 3199,
+      "discountPercent": 29,
+      "stock": 110,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "colors": [
+        "Black / White / Grey"
+      ],
+      "image": "",
+      "gallery": [],
+      "visualKind": "shirt",
+      "visualAccent": "#2B313B",
+      "visualLabel": "3-Pack Cotton",
+      "rating": 4.7,
+      "reviewCount": 186,
+      "sections": [
+        "recommended",
+        "special_offers"
+      ],
+      "isFeatured": false,
+      "createdAt": "2026-12-21T12:16:40.044Z",
+      "updatedAt": "2026-12-21T12:16:40.044Z"
+    },
+    {
+      "id": "prod-14",
+      "name": "Selvedge Tapered Stretch Denim Jeans",
+      "slug": "selvedge-tapered-stretch-denim-jeans",
+      "sku": "NS-JNS-014",
+      "brand": "Northern Denim",
+      "categoryId": "cat-jeans",
+      "categorySlug": "jeans-trousers",
+      "categoryName": "Jeans & Trousers",
+      "description": "Dark indigo 12oz stretch denim engineered with subtle elastane recovery, antique copper rivets, and clean athletic tapered leg opening.",
+      "highlights": [
+        "12oz comfort-stretch ring-spun denim",
+        "Fade-resistant reactive indigo dye",
+        "Reinforced bar-tack pockets"
+      ],
+      "originalPrice": 5400,
+      "price": 3999,
+      "discountPercent": 26,
+      "stock": 58,
+      "sizes": [
+        "30",
+        "32",
+        "34",
+        "36",
+        "38"
+      ],
+      "colors": [
+        "Deep Indigo",
+        "Washed Black"
+      ],
+      "image": "",
+      "gallery": [],
+      "visualKind": "jeans",
+      "visualAccent": "#24354B",
+      "visualLabel": "12oz Denim",
+      "rating": 4.8,
+      "reviewCount": 91,
+      "sections": [
+        "new_arrivals",
+        "recommended"
+      ],
+      "isFeatured": false,
+      "createdAt": "2026-12-21T12:16:40.044Z",
+      "updatedAt": "2026-12-21T12:16:40.044Z"
+    },
+    {
+      "id": "prod-15",
+      "name": "Junior Cozy Fleece Hoodie & Jogger Set",
+      "slug": "junior-cozy-fleece-hoodie-jogger-set",
+      "sku": "NS-KID-015",
+      "brand": "Northern Junior",
+      "categoryId": "cat-kids",
+      "categorySlug": "kids-collection",
+      "categoryName": "Kids Collection",
+      "description": "Warm breathable cotton-fleece matching two-piece designed for active comfort, soft skin contact, and durable everyday washing.",
+      "highlights": [
+        "Hypoallergenic 100% cotton inner brushed fleece",
+        "Soft elastic cuffs & easy drawstring waistband",
+        "Reinforced knee & elbow seams"
+      ],
+      "originalPrice": 3900,
+      "price": 2899,
+      "discountPercent": 26,
+      "stock": 46,
+      "sizes": [
+        "4-5Y",
+        "6-7Y",
+        "8-9Y",
+        "10-12Y"
+      ],
+      "colors": [
+        "Oat Cream",
+        "Forest Green"
+      ],
+      "image": "",
+      "gallery": [],
+      "visualKind": "kids",
+      "visualAccent": "#B59B7E",
+      "visualLabel": "Kids Set",
+      "rating": 4.9,
+      "reviewCount": 77,
+      "sections": [
+        "new_arrivals",
+        "winter",
+        "special_offers"
+      ],
+      "isFeatured": false,
+      "createdAt": "2026-12-21T12:16:40.044Z",
+      "updatedAt": "2026-12-21T12:16:40.044Z"
+    },
+    {
+      "id": "prod-16",
+      "name": "Quetta Green Pistachios & Mamra Almonds Duo",
+      "slug": "quetta-green-pistachios-mamra-almonds-duo",
+      "sku": "NS-DRY-016",
+      "brand": "Northern Harvest",
+      "categoryId": "cat-dryfruits",
+      "categorySlug": "dry-fruits-nuts",
+      "categoryName": "Dry Fruits & Nuts",
+      "description": "Premium dual pack featuring naturally opened Iranian-grade Quetta pistachios paired with oil-rich crunchy Mamra almonds.",
+      "highlights": [
+        "Two 500g airtight kraft pouches",
+        "Freshly roasted in small weekly batches",
+        "Rich in protein, healthy fats & antioxidants"
+      ],
+      "originalPrice": 5600,
+      "price": 4699,
+      "discountPercent": 16,
+      "stock": 64,
+      "sizes": [
+        "1kg Duo",
+        "2kg Family"
+      ],
+      "colors": [
+        "Roasted Natural"
+      ],
+      "image": "/src/assets/images/product_dry_fruits_1797854990705.jpg",
+      "gallery": [
+        "/src/assets/images/product_dry_fruits_1797854990705.jpg"
+      ],
+      "visualKind": "photo",
+      "visualAccent": "#6E451D",
+      "rating": 4.9,
+      "reviewCount": 141,
+      "sections": [
+        "recommended",
+        "special_offers"
+      ],
+      "isFeatured": false,
+      "createdAt": "2026-12-21T12:16:40.044Z",
+      "updatedAt": "2026-12-21T12:16:40.044Z"
+    },
+    {
+      "id": "prod-17",
+      "name": "Obsidian Matte Ceramic Reed Diffuser Set",
+      "slug": "obsidian-matte-ceramic-reed-diffuser-set",
+      "sku": "NS-HOM-017",
+      "brand": "Northern Living",
+      "categoryId": "cat-home",
+      "categorySlug": "home-lifestyle",
+      "categoryName": "Home & Lifestyle",
+      "description": "Architectural hand-glazed matte black stoneware vessel paired with cedarwood, bergamot, and white tea botanical fragrance oils.",
+      "highlights": [
+        "200ml essential oil blend lasts up to 120 days",
+        "Includes 8 charcoal fiber scent reeds",
+        "Reusable minimalist stoneware vase"
+      ],
+      "originalPrice": 4200,
+      "price": 3150,
+      "discountPercent": 25,
+      "stock": 41,
+      "sizes": [
+        "200ml"
+      ],
+      "colors": [
+        "Obsidian / Cedar",
+        "Sand / White Tea"
+      ],
+      "image": "",
+      "gallery": [],
+      "visualKind": "home",
+      "visualAccent": "#363A40",
+      "visualLabel": "Home Scent",
+      "rating": 4.8,
+      "reviewCount": 68,
+      "sections": [
+        "new_arrivals",
+        "recommended"
+      ],
+      "isFeatured": false,
+      "createdAt": "2026-12-21T12:16:40.044Z",
+      "updatedAt": "2026-12-21T12:16:40.044Z"
+    },
+    {
+      "id": "prod-18",
+      "name": "Stealth Triple-Black Runner Sneakers",
+      "slug": "stealth-triple-black-runner-sneakers",
+      "sku": "NS-SHO-018",
+      "brand": "NorthernWalk",
+      "categoryId": "cat-shoes",
+      "categorySlug": "shoes-sneakers",
+      "categoryName": "Shoes & Sneakers",
+      "description": "Engineered knit and matte leather upper paired with shock-absorbing foam midsole for effortless everyday city strides.",
+      "highlights": [
+        "Breathable reinforced knit upper",
+        "High-traction urban rubber tread",
+        "Lightweight 290g per shoe"
+      ],
+      "originalPrice": 8900,
+      "price": 6299,
+      "discountPercent": 29,
+      "stock": 49,
+      "sizes": [
+        "40",
+        "41",
+        "42",
+        "43",
+        "44"
+      ],
+      "colors": [
+        "Obsidian / White",
+        "Stealth Black"
+      ],
+      "image": "/src/assets/images/product_sneakers_1797854989572.jpg",
+      "gallery": [
+        "/src/assets/images/product_sneakers_1797854989572.jpg"
+      ],
+      "visualKind": "photo",
+      "visualAccent": "#181A1F",
+      "rating": 4.8,
+      "reviewCount": 118,
+      "sections": [
+        "trending",
+        "special_offers"
+      ],
+      "isFeatured": false,
+      "createdAt": "2026-12-21T12:16:40.044Z",
+      "updatedAt": "2026-12-21T12:16:40.044Z"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "rev-1",
+      "productId": "prod-1",
+      "productName": "K2 Matte Black Quilted Puffer Jacket",
+      "authorName": "Hamza Tariq",
+      "rating": 5,
+      "title": "Warmth and finish beat imported brands",
+      "comment": "Wore this in Murree and Islamabad last week. Zipper quality is heavy-duty and the matte black looks genuinely luxury.",
+      "verifiedPurchase": true,
+      "approved": true,
+      "createdAt": "2026-12-10T11:30:00.000Z"
+    },
+    {
+      "id": "rev-2",
+      "productId": "prod-2",
+      "productName": "Zari Heritage Burgundy Embroidered Kurta",
+      "authorName": "Ayesha Siddiqui",
+      "rating": 5,
+      "title": "Subtle gold embroidery, rich fabric",
+      "comment": "Exact burgundy color shown on the store. Stitching is spotless and arrived in Lahore within 2 days.",
+      "verifiedPurchase": true,
+      "approved": true,
+      "createdAt": "2026-12-12T15:10:00.000Z"
+    },
+    {
+      "id": "rev-3",
+      "productId": "prod-5",
+      "productName": "Hunza Royal Assorted Dry Fruits Gift Box (1kg)",
+      "authorName": "Bilal Ahmed",
+      "rating": 5,
+      "title": "Crisp and fresh harvest",
+      "comment": "Zero stale nuts, big pistachios and golden walnuts. Ordered two more boxes for family in Karachi.",
+      "verifiedPurchase": true,
+      "approved": true,
+      "createdAt": "2026-12-14T09:45:00.000Z"
+    },
+    {
+      "id": "rev-4",
+      "productId": "prod-3",
+      "productName": "Apex Court White & Obsidian Leather Sneakers",
+      "authorName": "Usman Farooq",
+      "rating": 5,
+      "title": "Cleanest everyday sneaker under 7K",
+      "comment": "Very soft insole right out of the box and true to EU size.",
+      "verifiedPurchase": true,
+      "approved": true,
+      "createdAt": "2026-12-16T18:20:00.000Z"
+    }
+  ],
+  "coupons": [
+    {
+      "id": "cpn-1",
+      "code": "NORTHERN10",
+      "description": "10% off across all categories",
+      "type": "percent",
+      "value": 10,
+      "minOrderAmount": 3000,
+      "maxDiscountAmount": 2500,
+      "usageCount": 14,
+      "usageLimit": 500,
+      "active": true,
+      "expiresAt": "2027-12-31T23:59:59.000Z"
+    },
+    {
+      "id": "cpn-2",
+      "code": "WINTER15",
+      "description": "15% off winter fashion & jackets",
+      "type": "percent",
+      "value": 15,
+      "minOrderAmount": 5000,
+      "maxDiscountAmount": 4000,
+      "usageCount": 9,
+      "usageLimit": 300,
+      "active": true,
+      "expiresAt": "2027-06-30T23:59:59.000Z"
+    },
+    {
+      "id": "cpn-3",
+      "code": "WELCOME500",
+      "description": "PKR 500 flat discount on first order",
+      "type": "fixed",
+      "value": 500,
+      "minOrderAmount": 2500,
+      "usageCount": 22,
+      "usageLimit": 1000,
+      "active": true,
+      "expiresAt": "2027-12-31T23:59:59.000Z"
+    }
+  ],
+  "orders": [
+    {
+      "id": "ord-1001",
+      "orderNumber": "NS-1001",
+      "customerName": "Hamza Tariq",
+      "customerEmail": "hamza.tariq@example.pk",
+      "customerPhone": "+92 321 5550192",
+      "shippingAddress": {
+        "label": "Home",
+        "fullName": "Hamza Tariq",
+        "phone": "+92 321 5550192",
+        "street": "House 14, Street 22, Sector F-7/2",
+        "city": "Islamabad",
+        "province": "Islamabad Capital Territory",
+        "postalCode": "44000"
+      },
+      "items": [
+        {
+          "productId": "prod-1",
+          "name": "K2 Matte Black Quilted Puffer Jacket",
+          "slug": "k2-matte-black-quilted-puffer-jacket",
+          "image": "/src/assets/images/product_black_puffer_1797854986200.jpg",
+          "visualKind": "photo",
+          "visualAccent": "#304259",
+          "size": "L",
+          "color": "Obsidian Black",
+          "unitPrice": 8999,
+          "quantity": 1,
+          "lineTotal": 8999
+        },
+        {
+          "productId": "prod-5",
+          "name": "Hunza Royal Assorted Dry Fruits Gift Box (1kg)",
+          "slug": "hunza-royal-assorted-dry-fruits-1kg",
+          "image": "/src/assets/images/product_dry_fruits_1797854990705.jpg",
+          "visualKind": "photo",
+          "visualAccent": "#7A4E22",
+          "size": "1kg",
+          "color": "Assorted Classic",
+          "unitPrice": 3999,
+          "quantity": 1,
+          "lineTotal": 3999
+        }
+      ],
+      "subtotal": 12998,
+      "discountAmount": 1300,
+      "couponCode": "NORTHERN10",
+      "shippingFee": 0,
+      "totalAmount": 11698,
+      "paymentMethod": "cod",
+      "paymentStatus": "paid",
+      "status": "delivered",
+      "timeline": [
+        {
+          "status": "pending",
+          "note": "Order received",
+          "timestamp": "2026-12-08T10:15:00.000Z"
+        },
+        {
+          "status": "confirmed",
+          "note": "Confirmed via phone verification",
+          "timestamp": "2026-12-08T12:00:00.000Z"
+        },
+        {
+          "status": "shipped",
+          "note": "Dispatched via TCS Express",
+          "timestamp": "2026-12-09T09:00:00.000Z"
+        },
+        {
+          "status": "delivered",
+          "note": "Delivered & COD collected",
+          "timestamp": "2026-12-10T16:40:00.000Z"
+        }
+      ],
+      "createdAt": "2026-12-08T10:15:00.000Z",
+      "updatedAt": "2026-12-10T16:40:00.000Z"
+    },
+    {
+      "id": "ord-1002",
+      "orderNumber": "NS-1002",
+      "customerName": "Ayesha Siddiqui",
+      "customerEmail": "ayesha.s@example.pk",
+      "customerPhone": "+92 300 5550148",
+      "shippingAddress": {
+        "label": "Home",
+        "fullName": "Ayesha Siddiqui",
+        "phone": "+92 300 5550148",
+        "street": "45-B Block K, Gulberg II",
+        "city": "Lahore",
+        "province": "Punjab",
+        "postalCode": "54660"
+      },
+      "items": [
+        {
+          "productId": "prod-2",
+          "name": "Zari Heritage Burgundy Embroidered Kurta",
+          "slug": "zari-heritage-burgundy-embroidered-kurta",
+          "image": "/src/assets/images/product_womens_kurta_1797854989208.jpg",
+          "visualKind": "photo",
+          "visualAccent": "#6C4352",
+          "size": "M",
+          "color": "Deep Burgundy",
+          "unitPrice": 8499,
+          "quantity": 1,
+          "lineTotal": 8499
+        },
+        {
+          "productId": "prod-8",
+          "name": "Oud Noir Intense Eau de Parfum (100ml)",
+          "slug": "oud-noir-intense-eau-de-parfum-100ml",
+          "image": "",
+          "visualKind": "perfume",
+          "visualAccent": "#1E2A3A",
+          "size": "100ml",
+          "color": "Oud Noir",
+          "unitPrice": 4499,
+          "quantity": 1,
+          "lineTotal": 4499
+        }
+      ],
+      "subtotal": 12998,
+      "discountAmount": 0,
+      "shippingFee": 0,
+      "totalAmount": 12998,
+      "paymentMethod": "cod",
+      "paymentStatus": "pending",
+      "status": "shipped",
+      "timeline": [
+        {
+          "status": "pending",
+          "note": "Order placed",
+          "timestamp": "2026-12-17T14:20:00.000Z"
+        },
+        {
+          "status": "confirmed",
+          "note": "Verified by Lahore hub",
+          "timestamp": "2026-12-17T16:00:00.000Z"
+        },
+        {
+          "status": "shipped",
+          "note": "Handed to courier partner",
+          "timestamp": "2026-12-18T11:30:00.000Z"
+        }
+      ],
+      "createdAt": "2026-12-17T14:20:00.000Z",
+      "updatedAt": "2026-12-18T11:30:00.000Z"
+    },
+    {
+      "id": "ord-1003",
+      "orderNumber": "NS-1003",
+      "customerName": "Usman Farooq",
+      "customerEmail": "usman.f@example.pk",
+      "customerPhone": "+92 333 5550174",
+      "shippingAddress": {
+        "label": "Office",
+        "fullName": "Usman Farooq",
+        "phone": "+92 333 5550174",
+        "street": "Plot 8-C, Khayaban-e-Shahbaz, DHA Phase 6",
+        "city": "Karachi",
+        "province": "Sindh",
+        "postalCode": "75500"
+      },
+      "items": [
+        {
+          "productId": "prod-3",
+          "name": "Apex Court White & Obsidian Leather Sneakers",
+          "slug": "apex-court-white-obsidian-sneakers",
+          "image": "/src/assets/images/product_sneakers_1797854989572.jpg",
+          "visualKind": "photo",
+          "visualAccent": "#222429",
+          "size": "42",
+          "color": "White / Obsidian",
+          "unitPrice": 6999,
+          "quantity": 1,
+          "lineTotal": 6999
+        },
+        {
+          "productId": "prod-4",
+          "name": "Alpine Forest Wool Varsity Bomber Jacket",
+          "slug": "alpine-forest-wool-varsity-bomber-jacket",
+          "image": "/src/assets/images/product_varsity_jacket_1797854988947.jpg",
+          "visualKind": "photo",
+          "visualAccent": "#223F33",
+          "size": "L",
+          "color": "Forest Green / Cream",
+          "unitPrice": 10999,
+          "quantity": 1,
+          "lineTotal": 10999
+        }
+      ],
+      "subtotal": 17998,
+      "discountAmount": 2700,
+      "couponCode": "WINTER15",
+      "shippingFee": 0,
+      "totalAmount": 15298,
+      "paymentMethod": "cod",
+      "paymentStatus": "pending",
+      "status": "processing",
+      "timeline": [
+        {
+          "status": "pending",
+          "note": "Order received",
+          "timestamp": "2026-12-19T08:40:00.000Z"
+        },
+        {
+          "status": "confirmed",
+          "note": "Confirmed by dispatch",
+          "timestamp": "2026-12-19T11:00:00.000Z"
+        },
+        {
+          "status": "processing",
+          "note": "Packing in quality control",
+          "timestamp": "2026-12-20T09:15:00.000Z"
+        }
+      ],
+      "createdAt": "2026-12-19T08:40:00.000Z",
+      "updatedAt": "2026-12-20T09:15:00.000Z"
+    }
+  ],
+  "contactMessages": []
+}
