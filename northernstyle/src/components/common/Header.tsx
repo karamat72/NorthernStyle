@@ -5,6 +5,7 @@ import {
   LogOut,
   Menu,
   Package,
+  RotateCcw,
   Search,
   ShieldCheck,
   ShoppingCart,
