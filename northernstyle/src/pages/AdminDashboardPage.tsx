@@ -842,6 +842,8 @@ export function AdminDashboardPage() {
                 <input required value={bannerForm.highlight} onChange={(e) => setBannerForm({ ...bannerForm, highlight: e.target.value })} placeholder="Gold Highlight Word" className="h-10 px-3 rounded-xl border border-neutral-200 text-sm" />
                 <input required value={bannerForm.ctaLink} onChange={(e) => setBannerForm({ ...bannerForm, ctaLink: e.target.value })} placeholder="Link (/shop)" className="h-10 px-3 rounded-xl border border-neutral-200 text-sm" />
                 <input required value={bannerForm.subtitle} onChange={(e) => setBannerForm({ ...bannerForm, subtitle: e.target.value })} placeholder="Subtitle" className="h-10 px-3 rounded-xl border border-neutral-200 text-sm sm:col-span-2" />
+                                <input required value={bannerForm.image} onChange={(e) => setBannerForm({ ...bannerForm, image: e.target.value })} placeholder="image Word" className="h-10 px-3 rounded-xl border border-neutral-200 text-sm" />
+
                 <button type="submit" className="h-10 rounded-full bg-gold-gradient text-[#0B0B0D] font-bold text-xs">
                   Add Hero Slide
                 </button>
