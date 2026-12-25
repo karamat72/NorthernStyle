@@ -61,18 +61,34 @@ const couponSchema = z.object({
   expiresAt: z.string().min(4),
 });
 
+const textField = (label: string, min: number, max: number) =>
+  z
+    .string({ message: `${label} is required.` })
+    .trim()
+    .min(min, `${label} must be at least ${min} character${min === 1 ? '' : 's'}.`)
+    .max(max, `${label} must be ${max} characters or less.`);
+
 const bannerSchema = z.object({
-  kicker: z.string().trim().min(2).max(80),
-  title: z.string().trim().min(2).max(80),
-  highlight: z.string().trim().min(1).max(80),
-  subtitle: z.string().trim().min(4).max(240),
-  ctaText: z.string().trim().min(2).max(40),
-  ctaLink: z.string().trim().min(1).max(120),
-  badgeText: z.string().trim().max(60).optional().default(''),
-  image: z.string().trim().min(1),
+  kicker: textField('Small top text', 2, 80),
+  title: textField('Headline title', 2, 80),
+  highlight: textField('Gold highlight word', 1, 80),
+  subtitle: textField('Subtitle', 4, 240),
+  ctaText: textField('Button text', 2, 40),
+  ctaLink: textField('Link', 1, 120),
+  badgeText: z.string().trim().max(60, 'Badge text must be 60 characters or less.').optional().default(''),
+  image: z.string({ message: 'Banner image is required.' }).trim().min(1, 'Banner image is required.'),
   active: z.boolean().default(true),
-  order: z.number().int().default(1),
+  order: z.number().int('Slide order must be a whole number.').default(1),
 });
+
+const INVALID_BANNER_IMAGE = 'Banner image URL is not allowed. Upload an image or use an https:// link.';
+
+// Keeps only the fields the client really sent, so schema defaults never
+// overwrite saved values during a partial update.
+function onlySentFields<T extends object>(data: T, body: unknown): Partial<T> {
+  const sent = new Set(Object.keys((body ?? {}) as object));
+  return Object.fromEntries(Object.entries(data).filter(([key]) => sent.has(key))) as Partial<T>;
+}
 
 // Dashboard Analytics
 router.get('/analytics', (_req, res) => {
@@ -246,7 +262,7 @@ router.put('/products/:id', (req, res) => {
     }
   }
 
-  Object.assign(product, parsed.data);
+  Object.assign(product, onlySentFields(parsed.data, req.body));
   if (product.originalPrice < product.price) product.originalPrice = product.price;
   product.discountPercent =
     product.originalPrice > product.price
@@ -439,8 +455,12 @@ router.get('/banners', (_req, res) => {
 
 router.post('/banners', (req, res) => {
   const parsed = bannerSchema.safeParse(req.body);
-  if (!parsed.success || !isSafeAssetUrl(parsed.data.image)) {
-    res.status(400).json({ error: 'Invalid banner payload or image URL.' });
+  if (!parsed.success) {
+    res.status(400).json({ error: parsed.error.issues[0]?.message || 'Invalid banner details.' });
+    return;
+  }
+  if (!isSafeAssetUrl(parsed.data.image)) {
+    res.status(400).json({ error: INVALID_BANNER_IMAGE });
     return;
   }
   const db = getDb();
@@ -454,15 +474,25 @@ router.post('/banners', (req, res) => {
 });
 
 router.patch('/banners/:id', (req, res) => {
+  const parsed = bannerSchema.partial().safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json({ error: parsed.error.issues[0]?.message || 'Invalid banner update.' });
+    return;
+  }
+  const changes = onlySentFields(parsed.data, req.body);
+
   const db = getDb();
   const banner = db.banners.find((b) => b.id === req.params.id);
   if (!banner) {
     res.status(404).json({ error: 'Banner not found.' });
     return;
   }
-  if (typeof req.body.active === 'boolean') banner.active = req.body.active;
-  if (typeof req.body.title === 'string') banner.title = req.body.title.trim();
-  if (typeof req.body.highlight === 'string') banner.highlight = req.body.highlight.trim();
+  // An unchanged image is already in use, so only a new one needs checking
+  if (changes.image && changes.image !== banner.image && !isSafeAssetUrl(changes.image)) {
+    res.status(400).json({ error: INVALID_BANNER_IMAGE });
+    return;
+  }
+  Object.assign(banner, changes);
   saveDb();
   res.json({ banner });
 });
