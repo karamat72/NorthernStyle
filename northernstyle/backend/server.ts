@@ -28,29 +28,11 @@ async function startServer() {
   app.use(express.json({ limit: '6mb' }));
   app.use(express.urlencoded({ extended: true }));
 
-  // Serve locally uploaded images. UPLOAD_DIR comes first; the other folders cover
-  // images that were saved in a different uploads folder of this project.
-  const uploadDir = path.resolve(ENV.UPLOAD_DIR);
-  fs.mkdirSync(uploadDir, { recursive: true });
-
-  const uploadDirs = [
-    ...new Set([
-      uploadDir,
-      path.resolve(process.cwd(), 'uploads'),
-      path.resolve(process.cwd(), 'public', 'uploads'),
-      path.resolve(process.cwd(), 'server', 'uploads'),
-    ]),
-  ];
-  for (const dir of uploadDirs) {
-    app.use('/uploads', express.static(dir));
+  // Serve validated locally uploaded product images
+  if (!fs.existsSync(ENV.UPLOAD_DIR)) {
+    fs.mkdirSync(ENV.UPLOAD_DIR, { recursive: true });
   }
-
-  // A missing image must return 404. Without this, the request reaches the React
-  // app, which answers with index.html, and the browser shows a broken image.
-  app.use('/uploads', (req, res) => {
-    console.warn(`[UPLOADS] File not found: ${JSON.stringify(req.path)}. Checked: ${uploadDirs.join(' | ')}`);
-    res.status(404).json({ error: 'Image not found.' });
-  });
+  app.use('/uploads', express.static(ENV.UPLOAD_DIR));
 
   // Health check
   app.get('/api/health', (_req, res) => {
@@ -92,11 +74,10 @@ async function startServer() {
 
   app.listen(ENV.PORT, '0.0.0.0', () => {
     console.log(`[NORTHERNSTYLE] Server running on http://0.0.0.0:${ENV.PORT}`);
-    console.log(`[UPLOADS] Main folder: ${uploadDir} (${fs.readdirSync(uploadDir).length} files)`);
   });
 }
 
 startServer().catch((err) => {
   console.error('[NORTHERNSTYLE] Fatal startup error:', err);
   process.exit(1);
-});
+});   y rha server sai kar k pura  code doo
