@@ -291,27 +291,24 @@ export function AdminDashboardPage() {
 
     setBannerSaving(true);
     try {
-      // An edit saves the new version first and only then removes the old one,
-      // so it needs no update endpoint and a failed save never loses the banner.
-      await apiRequest('/api/admin/banners', {
-        method: 'POST',
-        body: JSON.stringify({
-          ...bannerForm,
-          order: bannerForm.order === '' ? nextOrder : Number(bannerForm.order),
-          active: original ? original.active : true,
-        }),
-      });
-      resetBannerForm();
-      if (original) {
-        try {
-          await apiRequest(`/api/admin/banners/${original.id}`, { method: 'DELETE' });
-          pushToast('Banner updated.');
-        } catch {
-          pushToast('New version saved, but the old banner was not removed. Please delete it.', 'error');
-        }
+      const payload = {
+        ...bannerForm,
+        order: bannerForm.order === '' ? (original?.order ?? nextOrder) : Number(bannerForm.order),
+      };
+      if (editingBannerId) {
+        await apiRequest(`/api/admin/banners/${editingBannerId}`, {
+          method: 'PATCH',
+          body: JSON.stringify(payload),
+        });
+        pushToast('Banner updated.');
       } else {
+        await apiRequest('/api/admin/banners', {
+          method: 'POST',
+          body: JSON.stringify({ ...payload, active: true }),
+        });
         pushToast('Banner added.');
       }
+      resetBannerForm();
       await Promise.all([refreshStore(), loadTabData()]);
     } catch (err) {
       pushToast((err as Error).message, 'error');
@@ -1011,6 +1008,8 @@ export function AdminDashboardPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <input
                     required
+                    minLength={2}
+                    maxLength={80}
                     value={bannerForm.title}
                     onChange={(e) => setBannerForm({ ...bannerForm, title: e.target.value })}
                     placeholder="Headline Title"
@@ -1018,6 +1017,7 @@ export function AdminDashboardPage() {
                   />
                   <input
                     required
+                    maxLength={80}
                     value={bannerForm.highlight}
                     onChange={(e) => setBannerForm({ ...bannerForm, highlight: e.target.value })}
                     placeholder="Gold Highlight Word"
@@ -1025,6 +1025,7 @@ export function AdminDashboardPage() {
                   />
                   <input
                     required
+                    maxLength={120}
                     value={bannerForm.ctaLink}
                     onChange={(e) => setBannerForm({ ...bannerForm, ctaLink: e.target.value })}
                     placeholder="Link (/shop)"
@@ -1032,6 +1033,8 @@ export function AdminDashboardPage() {
                   />
                   <input
                     required
+                    minLength={4}
+                    maxLength={240}
                     value={bannerForm.subtitle}
                     onChange={(e) => setBannerForm({ ...bannerForm, subtitle: e.target.value })}
                     placeholder="Subtitle"
@@ -1039,18 +1042,24 @@ export function AdminDashboardPage() {
                   />
                   <input
                     required
+                    minLength={2}
+                    maxLength={40}
                     value={bannerForm.ctaText}
                     onChange={(e) => setBannerForm({ ...bannerForm, ctaText: e.target.value })}
                     placeholder="Button Text (Shop Now)"
                     className="h-10 px-3 rounded-xl border border-neutral-200 text-sm"
                   />
                   <input
+                    required
+                    minLength={2}
+                    maxLength={80}
                     value={bannerForm.kicker}
                     onChange={(e) => setBannerForm({ ...bannerForm, kicker: e.target.value })}
                     placeholder="Small Top Text (NEW SEASON)"
                     className="h-10 px-3 rounded-xl border border-neutral-200 text-sm"
                   />
                   <input
+                    maxLength={60}
                     value={bannerForm.badgeText}
                     onChange={(e) => setBannerForm({ ...bannerForm, badgeText: e.target.value })}
                     placeholder="Badge Text (Limited Drop)"
