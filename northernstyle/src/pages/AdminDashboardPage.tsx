@@ -72,6 +72,29 @@ interface AnalyticsData {
   recentOrders: Order[];
 }
 
+const EMPTY_BANNER_FORM = {
+  kicker: 'NEW SEASON',
+  title: '',
+  highlight: '',
+  subtitle: '',
+  ctaText: 'Shop Now',
+  ctaLink: '/shop',
+  badgeText: 'Limited Drop',
+  image: '',
+  order: '',
+};
+
+const MAX_IMAGE_BYTES = 4 * 1024 * 1024;
+const ALLOWED_IMAGE_TYPES = ['image/png', 'image/jpeg', 'image/webp'];
+
+const readFileAsDataUrl = (file: File) =>
+  new Promise<string>((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result));
+    reader.onerror = () => reject(new Error('Could not read the selected image.'));
+    reader.readAsDataURL(file);
+  });
+
 export function AdminDashboardPage() {
   const { user, token } = useAuth();
   const { categories, products, refreshStore, pushToast, navigate } = useStore();
@@ -117,17 +140,10 @@ export function AdminDashboardPage() {
   });
 
   // Banner Form
-  const [bannerForm, setBannerForm] = useState({
-    kicker: 'NEW SEASON',
-    title: 'Signature',
-    highlight: 'Collection',
-    subtitle: 'Curated modern essentials delivered across Pakistan.',
-    ctaText: 'Shop Now',
-    ctaLink: '/shop',
-    badgeText: 'Limited Drop',
-    image: '/src/assets/images/hero_main_banner_1797854987174.jpg',
-    order: '4',
-  });
+  const [editingBannerId, setEditingBannerId] = useState<string | null>(null);
+  const [bannerForm, setBannerForm] = useState(EMPTY_BANNER_FORM);
+  const [bannerUploading, setBannerUploading] = useState(false);
+  const [bannerSaving, setBannerSaving] = useState(false);
 
   // Content CMS Form
   const [contentForm, setContentForm] = useState<Partial<SiteContent>>({});
@@ -186,30 +202,140 @@ export function AdminDashboardPage() {
     );
   }
 
+  // Shared by the product and banner forms. Returns null when the upload did not succeed.
+  const uploadImage = async (file: File): Promise<string | null> => {
+    if (!ALLOWED_IMAGE_TYPES.includes(file.type)) {
+      pushToast('Only PNG, JPG or WebP images are allowed.', 'error');
+      return null;
+    }
+    if (file.size > MAX_IMAGE_BYTES) {
+      pushToast('Image must be smaller than 4 MB.', 'error');
+      return null;
+    }
+    try {
+      const dataUrl = await readFileAsDataUrl(file);
+      const res = await apiRequest<{ url: string; provider: string }>('/api/admin/upload', {
+        method: 'POST',
+        body: JSON.stringify({ dataUrl, filename: file.name }),
+      });
+      pushToast(`Image uploaded (${res.provider}).`);
+      return res.url;
+    } catch (err) {
+      pushToast((err as Error).message, 'error');
+      return null;
+    }
+  };
+
   const handleImageFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
+    e.target.value = ''; // lets the same file be chosen again
     if (!file) return;
-    if (file.size > 4 * 1024 * 1024) {
-      pushToast('Image must be smaller than 4 MB.', 'error');
+    setUploading(true);
+    const url = await uploadImage(file);
+    if (url) setProductForm((prev) => ({ ...prev, image: url }));
+    setUploading(false);
+  };
+
+  const handleBannerImageFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    setBannerUploading(true);
+    const url = await uploadImage(file);
+    if (url) setBannerForm((prev) => ({ ...prev, image: url }));
+    setBannerUploading(false);
+  };
+
+  // Runs a row action, then reloads the data and reports any error.
+  const runAction = async (action: () => Promise<unknown>, successMessage: string) => {
+    try {
+      await action();
+      pushToast(successMessage, 'info');
+      await Promise.all([refreshStore(), loadTabData()]);
+    } catch (err) {
+      pushToast((err as Error).message, 'error');
+    }
+  };
+
+  const resetBannerForm = () => {
+    setEditingBannerId(null);
+    setBannerForm(EMPTY_BANNER_FORM);
+  };
+
+  const startBannerEdit = (b: Banner) => {
+    setEditingBannerId(b.id);
+    setBannerForm({
+      kicker: b.kicker ?? '',
+      title: b.title ?? '',
+      highlight: b.highlight ?? '',
+      subtitle: b.subtitle ?? '',
+      ctaText: b.ctaText ?? '',
+      ctaLink: b.ctaLink ?? '',
+      badgeText: b.badgeText ?? '',
+      image: b.image ?? '',
+      order: String(b.order ?? ''),
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleSaveBanner = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (bannerSaving || bannerUploading) return;
+    if (!bannerForm.image) {
+      pushToast('Please choose a banner image first.', 'error');
       return;
     }
-    setUploading(true);
-    const reader = new FileReader();
-    reader.onload = async () => {
-      try {
-        const res = await apiRequest<{ url: string; provider: string }>('/api/admin/upload', {
-          method: 'POST',
-          body: JSON.stringify({ dataUrl: String(reader.result), filename: file.name }),
-        });
-        setProductForm((prev) => ({ ...prev, image: res.url }));
-        pushToast(`Image uploaded (${res.provider}).`);
-      } catch (err) {
-        pushToast((err as Error).message, 'error');
-      } finally {
-        setUploading(false);
+
+    const original = banners.find((b) => b.id === editingBannerId);
+    const nextOrder = Math.max(0, ...banners.map((b) => Number(b.order) || 0)) + 1;
+
+    setBannerSaving(true);
+    try {
+      // An edit saves the new version first and only then removes the old one,
+      // so it needs no update endpoint and a failed save never loses the banner.
+      await apiRequest('/api/admin/banners', {
+        method: 'POST',
+        body: JSON.stringify({
+          ...bannerForm,
+          order: bannerForm.order === '' ? nextOrder : Number(bannerForm.order),
+          active: original ? original.active : true,
+        }),
+      });
+      resetBannerForm();
+      if (original) {
+        try {
+          await apiRequest(`/api/admin/banners/${original.id}`, { method: 'DELETE' });
+          pushToast('Banner updated.');
+        } catch {
+          pushToast('New version saved, but the old banner was not removed. Please delete it.', 'error');
+        }
+      } else {
+        pushToast('Banner added.');
       }
-    };
-    reader.readAsDataURL(file);
+      await Promise.all([refreshStore(), loadTabData()]);
+    } catch (err) {
+      pushToast((err as Error).message, 'error');
+    } finally {
+      setBannerSaving(false);
+    }
+  };
+
+  const resetProductForm = () => {
+    setEditingId(null);
+    setProductForm({
+      name: '',
+      brand: 'NorthernStyle Studio',
+      categorySlug: categories[0]?.slug || 'jackets-hoodies',
+      description: '',
+      originalPrice: '9999',
+      price: '7499',
+      stock: '25',
+      sizes: 'S, M, L, XL',
+      colors: 'Obsidian Black',
+      image: '',
+      isFeatured: true,
+      sections: ['new_arrivals'],
+    });
   };
 
   const handleSaveProduct = async (e: React.FormEvent) => {
@@ -243,21 +369,7 @@ export function AdminDashboardPage() {
         });
         pushToast('Product added to catalog.');
       }
-      setEditingId(null);
-      setProductForm({
-        name: '',
-        brand: 'NorthernStyle Studio',
-        categorySlug: categories[0]?.slug || 'jackets-hoodies',
-        description: '',
-        originalPrice: '9999',
-        price: '7499',
-        stock: '25',
-        sizes: 'S, M, L, XL',
-        colors: 'Obsidian Black',
-        image: '',
-        isFeatured: true,
-        sections: ['new_arrivals'],
-      });
+      resetProductForm();
       await Promise.all([refreshStore(), loadTabData()]);
     } catch (err) {
       pushToast((err as Error).message, 'error');
@@ -432,7 +544,7 @@ export function AdminDashboardPage() {
                   {editingId && (
                     <button
                       type="button"
-                      onClick={() => setEditingId(null)}
+                      onClick={resetProductForm}
                       className="text-xs text-neutral-500 hover:underline"
                     >
                       Cancel Edit
@@ -527,7 +639,8 @@ export function AdminDashboardPage() {
                   </label>
                   <button
                     type="submit"
-                    className="h-10 px-6 rounded-full bg-gold-gradient text-[#0B0B0D] font-bold text-xs inline-flex items-center gap-1.5"
+                    disabled={uploading}
+                    className="h-10 px-6 rounded-full bg-gold-gradient text-[#0B0B0D] font-bold text-xs inline-flex items-center gap-1.5 disabled:opacity-60"
                   >
                     <Plus className="w-4 h-4" />
                     <span>{editingId ? 'Save Changes' : 'Add Product'}</span>
@@ -801,13 +914,16 @@ export function AdminDashboardPage() {
                     </div>
                     <button
                       type="button"
-                      onClick={async () => {
-                        await apiRequest(`/api/admin/coupons/${cp.id}`, {
-                          method: 'PATCH',
-                          body: JSON.stringify({ active: !cp.active }),
-                        });
-                        await loadTabData();
-                      }}
+                      onClick={() =>
+                        void runAction(
+                          () =>
+                            apiRequest(`/api/admin/coupons/${cp.id}`, {
+                              method: 'PATCH',
+                              body: JSON.stringify({ active: !cp.active }),
+                            }),
+                          cp.active ? 'Coupon paused.' : 'Coupon activated.',
+                        )
+                      }
                       className={`px-3 py-1.5 rounded-full text-xs font-semibold ${
                         cp.active ? 'bg-emerald-50 text-emerald-700' : 'bg-neutral-100 text-neutral-500'
                       }`}
@@ -823,27 +939,139 @@ export function AdminDashboardPage() {
           {tab === 'banners' && (
             <div className="space-y-6">
               <form
-                onSubmit={async (e) => {
-                  e.preventDefault();
-                  try {
-                    await apiRequest('/api/admin/banners', {
-                      method: 'POST',
-                      body: JSON.stringify({ ...bannerForm, order: Number(bannerForm.order), active: true }),
-                    });
-                    await Promise.all([refreshStore(), loadTabData()]);
-                    pushToast('Banner added.');
-                  } catch (err) {
-                    pushToast((err as Error).message, 'error');
-                  }
-                }}
-                className="bg-white rounded-3xl p-6 border border-neutral-200/80 grid grid-cols-1 sm:grid-cols-3 gap-3"
+                onSubmit={handleSaveBanner}
+                className="bg-white rounded-3xl p-6 border border-neutral-200/80 space-y-4"
               >
-                <input required value={bannerForm.title} onChange={(e) => setBannerForm({ ...bannerForm, title: e.target.value })} placeholder="Headline Title" className="h-10 px-3 rounded-xl border border-neutral-200 text-sm" />
-                <input required value={bannerForm.highlight} onChange={(e) => setBannerForm({ ...bannerForm, highlight: e.target.value })} placeholder="Gold Highlight Word" className="h-10 px-3 rounded-xl border border-neutral-200 text-sm" />
-                <input required value={bannerForm.ctaLink} onChange={(e) => setBannerForm({ ...bannerForm, ctaLink: e.target.value })} placeholder="Link (/shop)" className="h-10 px-3 rounded-xl border border-neutral-200 text-sm" />
-                <input required value={bannerForm.subtitle} onChange={(e) => setBannerForm({ ...bannerForm, subtitle: e.target.value })} placeholder="Subtitle" className="h-10 px-3 rounded-xl border border-neutral-200 text-sm sm:col-span-2" />
-                <button type="submit" className="h-10 rounded-full bg-gold-gradient text-[#0B0B0D] font-bold text-xs">
-                  Add Hero Slide
+                <div className="flex items-center justify-between">
+                  <h2 className="font-display font-bold text-lg">
+                    {editingBannerId ? 'Edit Hero Slide' : 'Add New Hero Slide'}
+                  </h2>
+                  {editingBannerId && (
+                    <button
+                      type="button"
+                      onClick={resetBannerForm}
+                      disabled={bannerSaving || bannerUploading}
+                      className="text-xs text-neutral-500 hover:underline disabled:opacity-50"
+                    >
+                      Cancel Edit
+                    </button>
+                  )}
+                </div>
+
+                <div className="flex flex-col sm:flex-row gap-4 sm:items-center">
+                  <div className="w-full sm:w-72 h-36 shrink-0 rounded-2xl overflow-hidden border border-dashed border-neutral-300 bg-neutral-50 flex items-center justify-center">
+                    {bannerForm.image ? (
+                      <img src={bannerForm.image} alt="Banner preview" className="w-full h-full object-cover" />
+                    ) : (
+                      <div className="text-center text-neutral-400">
+                        <ImageIcon className="w-6 h-6 mx-auto mb-1" />
+                        <p className="text-xs">No image selected</p>
+                      </div>
+                    )}
+                  </div>
+                  <div className="flex-1 min-w-0 space-y-2.5">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <label
+                        className={`inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-neutral-100 hover:bg-neutral-200 text-xs font-semibold cursor-pointer focus-within:ring-2 focus-within:ring-[#D4AF37] ${
+                          bannerUploading || bannerSaving ? 'opacity-60 pointer-events-none' : ''
+                        }`}
+                      >
+                        <Upload className="w-4 h-4" />
+                        <span>
+                          {bannerUploading ? 'Uploading...' : bannerForm.image ? 'Change Image' : 'Choose File'}
+                        </span>
+                        <input
+                          type="file"
+                          accept="image/png,image/jpeg,image/webp"
+                          onChange={handleBannerImageFile}
+                          disabled={bannerUploading || bannerSaving}
+                          className="sr-only"
+                        />
+                      </label>
+                      {bannerForm.image && !bannerUploading && (
+                        <button
+                          type="button"
+                          onClick={() => setBannerForm((prev) => ({ ...prev, image: '' }))}
+                          className="h-10 px-3 text-xs font-semibold text-red-600 hover:underline"
+                        >
+                          Remove
+                        </button>
+                      )}
+                    </div>
+                    <input
+                      value={bannerForm.image}
+                      onChange={(e) => setBannerForm({ ...bannerForm, image: e.target.value })}
+                      placeholder="Or paste an image URL"
+                      className="w-full h-10 px-3 rounded-xl border border-neutral-200 text-sm"
+                    />
+                    <p className="text-[11px] text-neutral-400">PNG, JPG or WebP, up to 4 MB. A wide image works best.</p>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <input
+                    required
+                    value={bannerForm.title}
+                    onChange={(e) => setBannerForm({ ...bannerForm, title: e.target.value })}
+                    placeholder="Headline Title"
+                    className="h-10 px-3 rounded-xl border border-neutral-200 text-sm"
+                  />
+                  <input
+                    required
+                    value={bannerForm.highlight}
+                    onChange={(e) => setBannerForm({ ...bannerForm, highlight: e.target.value })}
+                    placeholder="Gold Highlight Word"
+                    className="h-10 px-3 rounded-xl border border-neutral-200 text-sm"
+                  />
+                  <input
+                    required
+                    value={bannerForm.ctaLink}
+                    onChange={(e) => setBannerForm({ ...bannerForm, ctaLink: e.target.value })}
+                    placeholder="Link (/shop)"
+                    className="h-10 px-3 rounded-xl border border-neutral-200 text-sm"
+                  />
+                  <input
+                    required
+                    value={bannerForm.subtitle}
+                    onChange={(e) => setBannerForm({ ...bannerForm, subtitle: e.target.value })}
+                    placeholder="Subtitle"
+                    className="h-10 px-3 rounded-xl border border-neutral-200 text-sm sm:col-span-2"
+                  />
+                  <input
+                    required
+                    value={bannerForm.ctaText}
+                    onChange={(e) => setBannerForm({ ...bannerForm, ctaText: e.target.value })}
+                    placeholder="Button Text (Shop Now)"
+                    className="h-10 px-3 rounded-xl border border-neutral-200 text-sm"
+                  />
+                  <input
+                    value={bannerForm.kicker}
+                    onChange={(e) => setBannerForm({ ...bannerForm, kicker: e.target.value })}
+                    placeholder="Small Top Text (NEW SEASON)"
+                    className="h-10 px-3 rounded-xl border border-neutral-200 text-sm"
+                  />
+                  <input
+                    value={bannerForm.badgeText}
+                    onChange={(e) => setBannerForm({ ...bannerForm, badgeText: e.target.value })}
+                    placeholder="Badge Text (Limited Drop)"
+                    className="h-10 px-3 rounded-xl border border-neutral-200 text-sm"
+                  />
+                  <input
+                    type="number"
+                    min={0}
+                    value={bannerForm.order}
+                    onChange={(e) => setBannerForm({ ...bannerForm, order: e.target.value })}
+                    placeholder="Slide Order (blank = last)"
+                    className="h-10 px-3 rounded-xl border border-neutral-200 text-sm"
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={bannerSaving || bannerUploading}
+                  className="h-10 px-6 rounded-full bg-gold-gradient text-[#0B0B0D] font-bold text-xs disabled:opacity-60"
+                >
+                  {bannerSaving ? 'Saving...' : editingBannerId ? 'Save Changes' : 'Add Hero Slide'}
                 </button>
               </form>
 
@@ -859,16 +1087,30 @@ export function AdminDashboardPage() {
                     </div>
                     <div className="p-3 flex justify-between items-center text-xs">
                       <span className="font-medium text-neutral-600">{b.active ? 'Visible on homepage' : 'Hidden'}</span>
-                      <button
-                        type="button"
-                        onClick={async () => {
-                          await apiRequest(`/api/admin/banners/${b.id}`, { method: 'DELETE' });
-                          await Promise.all([refreshStore(), loadTabData()]);
-                        }}
-                        className="text-red-600 hover:underline font-medium"
-                      >
-                        Delete
-                      </button>
+                      <div className="flex items-center gap-4">
+                        <button
+                          type="button"
+                          onClick={() => startBannerEdit(b)}
+                          disabled={bannerSaving || bannerUploading}
+                          className="inline-flex items-center gap-1 text-neutral-700 hover:underline font-medium disabled:opacity-50"
+                        >
+                          <Pencil className="w-3.5 h-3.5" /> Edit / Change Image
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (editingBannerId === b.id) resetBannerForm();
+                            void runAction(
+                              () => apiRequest(`/api/admin/banners/${b.id}`, { method: 'DELETE' }),
+                              'Banner deleted.',
+                            );
+                          }}
+                          disabled={bannerSaving || bannerUploading}
+                          className="text-red-600 hover:underline font-medium disabled:opacity-50"
+                        >
+                          Delete
+                        </button>
+                      </div>
                     </div>
                   </div>
                 ))}
@@ -889,23 +1131,28 @@ export function AdminDashboardPage() {
                   <div className="flex gap-2">
                     <button
                       type="button"
-                      onClick={async () => {
-                        await apiRequest(`/api/admin/reviews/${rev.id}`, {
-                          method: 'PATCH',
-                          body: JSON.stringify({ approved: !rev.approved }),
-                        });
-                        await Promise.all([refreshStore(), loadTabData()]);
-                      }}
+                      onClick={() =>
+                        void runAction(
+                          () =>
+                            apiRequest(`/api/admin/reviews/${rev.id}`, {
+                              method: 'PATCH',
+                              body: JSON.stringify({ approved: !rev.approved }),
+                            }),
+                          rev.approved ? 'Review hidden.' : 'Review approved.',
+                        )
+                      }
                       className="text-xs px-3 py-1.5 rounded-full bg-neutral-100 font-semibold"
                     >
                       {rev.approved ? 'Hide' : 'Approve'}
                     </button>
                     <button
                       type="button"
-                      onClick={async () => {
-                        await apiRequest(`/api/admin/reviews/${rev.id}`, { method: 'DELETE' });
-                        await Promise.all([refreshStore(), loadTabData()]);
-                      }}
+                      onClick={() =>
+                        void runAction(
+                          () => apiRequest(`/api/admin/reviews/${rev.id}`, { method: 'DELETE' }),
+                          'Review deleted.',
+                        )
+                      }
                       className="text-xs px-3 py-1.5 rounded-full bg-red-50 text-red-600 font-semibold"
                     >
                       Delete
