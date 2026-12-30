@@ -56,7 +56,8 @@ export function AuthPage({ mode = 'login' }: { mode?: 'login' | 'register' | 'ad
               ? 'Sign in to manage orders, saved addresses, and wishlist.'
               : activeTab === 'register'
                 ? 'Join NORTHERNSTYLE for faster checkout and order tracking.'
-                : 'Claim the store administrator account for dashboard access.'}
+                : ''
+            }
           </p>
         </div>
 
@@ -153,7 +154,8 @@ export function AuthPage({ mode = 'login' }: { mode?: 'login' | 'register' | 'ad
                   ? 'Sign In'
                   : activeTab === 'register'
                     ? 'Register Account'
-                    : 'Claim Admin Access'}
+                    : ''
+              }
             </button>
           </form>
         </div>
