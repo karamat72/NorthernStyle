@@ -83,18 +83,7 @@ export function AuthPage({ mode = 'login' }: { mode?: 'login' | 'register' | 'ad
             </button>
           </div>
 
-          {showSetupOption && activeTab !== 'admin-setup' && (
-            <button
-              type="button"
-              onClick={() => { setActiveTab('admin-setup'); setError(''); }}
-              className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-[#D4AF37]/12 border border-[#D4AF37]/40 text-xs font-semibold text-[#7A5B10] hover:bg-[#D4AF37]/20 transition-colors"
-            >
-              <ShieldCheck className="w-4 h-4" />
-              {bootstrapStatus.adminClaimed
-                ? 'Admin Passcode Setup'
-                : 'First-Run Setup: Claim Store Admin Account'}
-            </button>
-          )}
+         
 
           {error && (
             <div className="rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs px-3.5 py-2.5">
