@@ -71,9 +71,9 @@ const DEFAULT_CONTENT: SiteContent = {
   ],
   freeShippingThreshold: 4999,
   standardShippingFee: 299,
-  supportPhone: '+92 300 0845201',
-  supportEmail: 'care@northernstyle.pk',
-  warehouseCity: 'Lahore & Islamabad Dispatch Hubs',
+  supportPhone: '+92 3490559142',
+  supportEmail: 'northernroots5@gmail.com',
+  warehouseCity: 'All Pakistan Dispatch Hubs',
   aboutStory: '',
   aboutMission: '',
 };
