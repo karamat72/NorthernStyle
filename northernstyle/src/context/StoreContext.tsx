@@ -73,7 +73,7 @@ const DEFAULT_CONTENT: SiteContent = {
   standardShippingFee: 299,
   supportPhone: '+92 3490559142',
   supportEmail: 'northernroots5@gmail.com',
-  warehouseCity: 'All Pakistan Dispatch Hubs',
+  warehouseCity: 'All Pakistan Dispatchs Hubs',
   aboutStory: '',
   aboutMission: '',
 };
